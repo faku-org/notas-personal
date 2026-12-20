@@ -4,6 +4,8 @@ Comandos de notas personales de Faku: `idea`, `terapia`, `reflexion`, `random`, 
 
 Crean notas Markdown en `Documents/Vaults/Personal` (configurable con `NOTAS_RAIZ`).
 
+Cualquier comando acepta `--update` para actualizar la copia global instalada (`git fetch` + `git merge --ff-only origin <rama>`): `idea --update`, `transcribe --update`, etc.
+
 Instalar fuera de la PC:
 
 ```bash
