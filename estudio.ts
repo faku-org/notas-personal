@@ -1,5 +1,16 @@
 #!/usr/bin/env bun
-import { capital, crear, elegir, estructurar, fecha, pedirNombre, preguntar } from "./lib.ts";
+import {
+  actualizarSiSePidio,
+  capital,
+  crear,
+  elegir,
+  estructurar,
+  fecha,
+  pedirNombre,
+  preguntar,
+} from "./lib.ts";
+
+actualizarSiSePidio("estudio");
 
 const nombre = await pedirNombre("Nombre de la nota");
 const materia = capital(await pedirNombre("Materia/Tema (agrupa las notas)"));

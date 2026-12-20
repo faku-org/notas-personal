@@ -1,11 +1,22 @@
 #!/usr/bin/env bun
-// transcribe <ruta> [--model phonon|canary|fluid]
+// transcribe <ruta> [--model phonon|canary|fluid] | transcribe --update
 // Mueve el audio a Documents\Audios, lo transcribe con el STT local de VoiceTalk y crea la nota en
 // <vault>/Transcripciones/<yyyy>/.
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, unlinkSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  unlinkSync,
+} from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { basename, dirname, extname, join, resolve } from "node:path";
-import { crear, fecha } from "./lib.ts";
+import { actualizarSiSePidio, crear, fecha } from "./lib.ts";
+
+actualizarSiSePidio("transcribe");
 
 const AUDIOS = process.env.AUDIOS_DIR ?? join(homedir(), "Documents", "Audios");
 const VOICE = process.env.VT_VOICE_DIR ?? "E:\\Proyectos\\faku-org\\VoiceTalk\\voice";
@@ -49,10 +60,26 @@ console.log(`Audio: ${audio}`);
 
 const tmp = mkdtempSync(join(tmpdir(), "transcribe-"));
 try {
-  const proc = Bun.spawnSync([UV, "run", "--quiet", "--project", VOICE, "python", SCRIPT, audio, "--model", modelo, "--out", tmp], {
-    stdout: "inherit",
-    stderr: "inherit",
-  });
+  const proc = Bun.spawnSync(
+    [
+      UV,
+      "run",
+      "--quiet",
+      "--project",
+      VOICE,
+      "python",
+      SCRIPT,
+      audio,
+      "--model",
+      modelo,
+      "--out",
+      tmp,
+    ],
+    {
+      stdout: "inherit",
+      stderr: "inherit",
+    },
+  );
   if (proc.exitCode !== 0) {
     console.error(`Fallo la transcripcion (exit ${proc.exitCode}). El audio quedo en ${audio}`);
     process.exit(1);

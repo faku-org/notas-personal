@@ -3,9 +3,15 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
+import { selfUpdate } from "./self-update.ts";
 
 // NOTAS_RAIZ permite probar sin tocar la carpeta real.
 export const RAIZ = process.env.NOTAS_RAIZ ?? join(homedir(), "Documents", "Vaults", "Personal");
+
+// Si el comando se invoca con --update, actualiza la copia global instalada y sale.
+export function actualizarSiSePidio(nombre: string): void {
+  if (process.argv.includes("--update")) process.exit(selfUpdate(import.meta.dir, nombre));
+}
 
 export function fecha(formato: "yyyy" | "dd-MM" | "yyyy-MM-dd" = "yyyy-MM-dd"): string {
   const hoy = new Date();
@@ -96,7 +102,6 @@ async function finalizar(ruta: string): Promise<void> {
   rl.close();
 }
 
-
 export type Meta = Record<string, string | string[]>;
 
 // Valores como strings YAML validos (comillas, ":" y acentos); fechas y listas sin tratar aparte.
@@ -119,8 +124,14 @@ export async function crear(
   secciones: string[] = [],
   contenido = "",
 ): Promise<void> {
-  const cabecera = ["---", ...Object.entries(meta).map(([k, v]) => `${normalizar(k)}: ${yaml(v)}`), "---"].join("\n");
-  const cuerpo = [secciones.map((s) => `## ${capital(s)}\n`).join("\n"), contenido].filter(Boolean).join("\n");
+  const cabecera = [
+    "---",
+    ...Object.entries(meta).map(([k, v]) => `${normalizar(k)}: ${yaml(v)}`),
+    "---",
+  ].join("\n");
+  const cuerpo = [secciones.map((s) => `## ${capital(s)}\n`).join("\n"), contenido]
+    .filter(Boolean)
+    .join("\n");
   const texto = `${cabecera}\n\n# ${capital(titulo)}\n${cuerpo ? `\n${cuerpo}` : ""}`;
   await finalizar(escribir(destino, base, texto));
 }

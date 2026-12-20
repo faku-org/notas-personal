@@ -1,5 +1,7 @@
 #!/usr/bin/env bun
-import { crear, estructurar, fecha, pedirNombre, preguntar } from "./lib.ts";
+import { actualizarSiSePidio, crear, estructurar, fecha, pedirNombre, preguntar } from "./lib.ts";
+
+actualizarSiSePidio("personal");
 
 const titulo = await pedirNombre("Titulo");
 const area = await preguntar("Area (Salud, relaciones, habitos, objetivos, etc)");
@@ -10,4 +12,10 @@ const tags = (await preguntar("Tags (separados por coma)"))
   .filter(Boolean);
 const secciones = (await estructurar()) ? ["Contenido"] : [];
 
-await crear(`Yo/${fecha("yyyy")}`, titulo, titulo, { Titulo: titulo, Fecha: fecha(), Area: area, Estado: estado, Tags: tags }, secciones);
+await crear(
+  `Yo/${fecha("yyyy")}`,
+  titulo,
+  titulo,
+  { Titulo: titulo, Fecha: fecha(), Area: area, Estado: estado, Tags: tags },
+  secciones,
+);

@@ -1,5 +1,7 @@
 #!/usr/bin/env bun
-import { crear, estructurar, fecha } from "./lib.ts";
+import { actualizarSiSePidio, crear, estructurar, fecha } from "./lib.ts";
+
+actualizarSiSePidio("terapia");
 
 const dia = fecha("dd-MM");
 const secciones = (await estructurar())
