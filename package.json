@@ -1,0 +1,18 @@
+{
+  "name": "notas-personal",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Crea notas en Documents\\Vaults\\Personal desde plantillas: idea, terapia, reflexion, random, personal, journal, estudio; transcribe audios",
+  "bin": {
+    "idea": "./idea.ts",
+    "terapia": "./terapia.ts",
+    "reflexion": "./reflexion.ts",
+    "random": "./random.ts",
+    "personal": "./personal.ts",
+    "journal": "./journal.ts",
+    "transcribe": "./transcribe.ts",
+    "estudio": "./estudio.ts"
+  },
+  "files": ["lib.ts", "idea.ts", "terapia.ts", "reflexion.ts", "random.ts", "personal.ts", "journal.ts", "transcribe.ts", "estudio.ts"]
+}
